@@ -1,0 +1,2 @@
+import {getAdmin,authUser,response,parse} from "./_shared.js";
+export async function handler(event){try{const a=getAdmin(),u=await authUser(event),{code,id}=parse(event);const db=a.database(),p=(await db.ref(`rooms/${code}/participants/${u.uid}`).get()).val();if(!p)throw new Error("Siz bu xonaga qo‘shilmagansiz.");const q=(await db.ref(`rooms/${code}/private/questions/${id}`).get()).val();if(!q)throw new Error("Savol topilmadi.");const {correctIndex,...safe}=q;return response(200,{question:safe});}catch(e){return response(400,{error:e.message});}}
